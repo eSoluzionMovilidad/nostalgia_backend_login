@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio de Sesión con FirebaseUI</title>
+    <link type="text/css" rel="stylesheet" href="https://cdn.jsdelivr.net/npm/firebaseui@6.1.0/dist/firebaseui.css" />
+    <script>
+      // Deshabilita la auto-inicialización antes de cargar el SDK de Firebase
+      var firebase = {
+          autoInit: false
+      };
+	  window.firebase = firebase;
+    </script>
+	<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/firebaseui@6.1.0/dist/firebaseui.js"></script>
+
+    <script src="app.js"></script>
+
+</head>
+<body>
+    <h1>Bienvenido a mi aplicación</h1>
+    <p>Por favor, inicia sesión para continuar.</p>
+    <div id="firebaseui-auth-container"></div>
+	<button id="logout-button" onclick="cerrarSession()">Cerrar sesión</button>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Home - Sesión iniciada</title>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+</head>
+<body>
+  <h1>Sesión iniciada correctamente 🎉</h1>
+  <p><strong>Usuario:</strong> <span id="user-email">Cargando...</span></p>
+  <p><strong>Token JWT:</strong></p>
+  <textarea id="jwt-token" cols="80" rows="10" readonly>Cargando...</textarea>
+
+  <button onclick="cerrarSession()">Cerrar sesión</button>
+
+  <script>
+    // Mismo firebaseConfig que en tu app.js
+	const firebaseConfig = {
+    apiKey: "AIzaSyDdfN41BxW4M_zAsBZlEDfnk71LJInS0GU",
+    authDomain: "nostalgia-15c77.firebaseapp.com",
+    databaseURL: "https://nostalgia-15c77-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "nostalgia-15c77",
+    storageBucket: "nostalgia-15c77.firebasestorage.app",
+    messagingSenderId: "403422988600",
+    appId: "1:403422988600:web:741b9d80a8896b18e499cd",
+    measurementId: "G-541BZZPV4Q"
+  };
+
+    // Inicializar Firebase
+    firebase.initializeApp(firebaseConfig);
+
+    firebase.auth().onAuthStateChanged((user) => {
+      if (user) {
+        document.getElementById('user-email').textContent = user.email;
+
+        user.getIdToken().then((token) => {
+          document.getElementById('jwt-token').value = token;
+          console.log("✅ Token JWT:", token);
+        }).catch((error) => {
+          console.error("❌ Error al obtener el token:", error);
+        });
+
+      } else {
+        console.warn("No hay usuario autenticado, redirigiendo al login...");
+        window.location.href = "index.html";
+      }
+    });
+
+    function cerrarSession() {
+      firebase.auth().signOut().then(() => {
+        window.location.href = "index.html";
+      });
+    }
+  </script>
+</body>
+</html>
